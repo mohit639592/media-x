@@ -106,7 +106,8 @@
   }
   .video-stage:not(:fullscreen):not(:-webkit-full-screen) .video-screen{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0}
   .video-panel, .audio-deck { border-color:rgba(0,225,255,.32); }
-  .video-stage{position:relative;width:100%;aspect-ratio:16/9;min-height:260px;background:#000;border-radius:12px;overflow:hidden;isolation:isolate}
+  .video-stage{position:relative;width:100%;aspect-ratio:16/9;min-height:0;max-height:min(72vh,820px);background:#000;border-radius:12px;overflow:hidden;isolation:isolate}
+  @media(max-width:640px){.video-stage{width:100%;aspect-ratio:16/9;max-height:58vh;min-height:190px}}
   .video-stage:fullscreen,.video-stage:-webkit-full-screen{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;min-height:0;aspect-ratio:auto;border-radius:0;background:#000;display:block;overflow:hidden}
   .video-stage:fullscreen .video-screen,.video-stage:-webkit-full-screen .video-screen{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;border:0;border-radius:0}
   /* Fullscreen the stage, not the iframe, so the DJ controls remain visible. */
@@ -303,6 +304,52 @@
     .eq-value { min-width:54px; font-size:10px; }
   }
 
+
+  .playlist-picker{padding:12px;border-top:1px solid rgba(0,220,255,.12);border-bottom:1px solid rgba(0,220,255,.12);background:rgba(2,10,15,.72)}
+  .playlist-picker-title{font:800 12px 'Orbitron',sans-serif;letter-spacing:.08em;color:#8ffaff;margin-bottom:10px}
+  .playlist-check-list{display:grid;grid-template-columns:1fr;gap:8px;max-height:210px;overflow:auto}
+  .playlist-check{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 12px;border:1px solid rgba(0,220,255,.25);border-radius:11px;background:#0b1720;color:#dffaff;font-size:15px;font-weight:700;cursor:pointer}
+  .playlist-check input{width:22px;height:22px;min-width:22px;accent-color:#00eaff;cursor:pointer}
+  .playlist-picker-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .playlist-picker-actions button{min-height:44px;padding:10px 14px;border:1px solid #24515b;border-radius:10px;background:#0b2028;color:#9ffaff;font-weight:850;font-size:12px;letter-spacing:.04em}
+  .playlist-picker-status{font-size:13px;color:#9bdce2;margin-top:9px}
+  .queue-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .queue-controls button{min-height:42px;padding:9px 14px;border:1px solid #24515b;border-radius:9px;background:#0b2028;color:#9ffaff;font-weight:800}
+  .queue-status{font-size:12px;color:#8eeef4;margin-left:auto}
+  @media(min-width:640px){.playlist-check-list{grid-template-columns:1fr 1fr}}
+
+
+  .playlist-picker{padding:12px;border-top:1px solid rgba(0,220,255,.12);border-bottom:1px solid rgba(0,220,255,.12);background:rgba(2,10,15,.72)}
+  .playlist-picker-title{font:800 12px 'Orbitron',sans-serif;letter-spacing:.08em;color:#8ffaff;margin-bottom:10px}
+  .playlist-check-list{display:grid;grid-template-columns:1fr;gap:8px;max-height:210px;overflow:auto}
+  .playlist-check{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 12px;border:1px solid rgba(0,220,255,.25);border-radius:11px;background:#0b1720;color:#dffaff;font-size:15px;font-weight:700;cursor:pointer}
+  .playlist-check input{width:22px;height:22px;min-width:22px;accent-color:#00eaff;cursor:pointer}
+  .playlist-picker-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .playlist-picker-actions button{min-height:44px;padding:10px 14px;border:1px solid #24515b;border-radius:10px;background:#0b2028;color:#9ffaff;font-weight:850;font-size:12px;letter-spacing:.04em}
+  .playlist-picker-status{font-size:13px;color:#9bdce2;margin-top:9px}
+  .queue-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .queue-controls button{min-height:42px;padding:9px 14px;border:1px solid #24515b;border-radius:9px;background:#0b2028;color:#9ffaff;font-weight:800}
+  .queue-status{font-size:12px;color:#8eeef4;margin-left:auto}
+  @media(min-width:640px){.playlist-check-list{grid-template-columns:1fr 1fr}}
+
+
+  .playlist-dropdown{width:100%}
+  .playlist-dropdown-summary{list-style:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:48px;padding:10px 12px;border:1px solid rgba(0,220,255,.3);border-radius:10px;background:#0a1820;cursor:pointer;user-select:none}
+  .playlist-dropdown-summary::-webkit-details-marker{display:none}
+  .playlist-dropdown-summary::marker{content:""}
+  .playlist-dropdown-summary .playlist-picker-title{margin:0;flex:1;font-size:11px}
+  .playlist-dropdown-meta{font-size:12px;color:#9bdce2;white-space:nowrap}
+  .playlist-dropdown-chevron{color:#70faff;font-size:19px;line-height:1;transition:transform .18s ease}
+  .playlist-dropdown[open] .playlist-dropdown-chevron{transform:rotate(180deg)}
+  .playlist-dropdown .playlist-check-list{margin-top:9px;padding:2px;max-height:190px;overflow-y:auto}
+  .playlist-picker-actions{margin-top:9px}
+  @media(max-width:520px){
+    .playlist-dropdown-summary{min-height:50px;padding:10px}
+    .playlist-dropdown-summary .playlist-picker-title{font-size:10px}
+    .playlist-dropdown-meta{font-size:11px}
+    .playlist-dropdown .playlist-check-list{max-height:180px}
+  }
+
 </style>
 </head>
 <body class="min-h-screen pb-12">
@@ -356,10 +403,30 @@
   <div class="media-dialog">
     <div class="flex items-center justify-between gap-3 p-4 border-b border-cyan-900/40"><div><div class="font-orbitron text-sm text-cyan-300">MEDIA LIBRARY</div><div class="text-[10px] text-slate-400 mt-1" id="mediaCount">Loading media…</div></div><button class="media-close" onclick="closeMediaModal()">CLOSE ✕</button></div>
     <div class="media-tools"><input id="mediaSearch" type="search" placeholder="Search title, artist or tags…" oninput="renderMediaList()"><select id="mediaTypeFilter" onchange="renderMediaList()"><option value="">All media types</option><option value="video">Videos</option><option value="audio">Music / Audio</option></select><select id="mediaPlaylistFilter" onchange="renderMediaList()"><option value="">All playlists</option></select></div>
+    <div class="playlist-picker">
+      <details class="playlist-dropdown" id="playlistDropdown">
+        <summary class="playlist-dropdown-summary">
+          <span class="playlist-picker-title">CHOOSE PLAYLISTS TO SHUFFLE</span>
+          <span class="playlist-dropdown-meta" id="playlistSelectionStatus">0 playlists selected</span>
+          <span class="playlist-dropdown-chevron">⌄</span>
+        </summary>
+        <div class="playlist-check-list" id="playlistCheckList"><div class="text-sm text-slate-400 p-2">Loading playlists…</div></div>
+      </details>
+      <div class="playlist-picker-actions">
+        <button type="button" onclick="playSelectedPlaylists()">▶ SHUFFLE SELECTED PLAYLISTS</button>
+        <button type="button" onclick="playAllSavedMedia()">▶ SHUFFLE ALL SAVED MEDIA</button>
+      </div>
+    </div>
     <div class="media-list" id="mediaList"><div class="text-xs text-slate-400 p-3">Loading your media library…</div></div>
   </div>
 </div>
         </div>
+      </div>
+      <div class="queue-controls">
+        <button type="button" onclick="playPrevious()">⏮ PREVIOUS</button>
+        <button type="button" onclick="playNext()">NEXT ⏭</button>
+        <button type="button" onclick="toggleQueueShuffle()" id="queueShuffleToggle">SHUFFLE: ON</button>
+        <span class="queue-status" id="queueStatus">No playlist queue</span>
       </div>
       <div class="flex flex-wrap gap-2 mt-3">
         <button class="px-5 py-2.5 bg-cyan-950 border border-cyan-400 text-cyan-100 text-sm font-extrabold rounded-lg shadow-md shadow-cyan-950/40 transition" onclick="goFullscreen()">FULLSCREEN</button>
@@ -873,14 +940,133 @@ async function loadMediaLibrary(forceRefresh=false) {
       [...playlists].sort((a,b)=>a.localeCompare(b)).forEach(name=>filter.add(new Option(name,name)));
       filter.value=[...filter.options].some(o=>o.value===previous)?previous:"";
     }
+    renderPlaylistCheckboxes(playlists);
     mediaLibraryLoaded=true;
     renderMediaList();
   } catch(err) {
     console.error("Media library load failed",err);
-    list.innerHTML='<div class="text-xs text-rose-300 p-3">Could not load saved media. Check Firebase access rules and connection.</div>';
+    const code=String(err?.code||"unknown"), message=String(err?.message||err||"Unknown error");
+    list.innerHTML=`<div class="text-xs text-rose-300 p-3">Could not load saved media.<br><b>${escapeMediaText(code)}</b><br>${escapeMediaText(message)}<br><button class="media-close mt-3" onclick="loadMediaLibrary(true)">RETRY</button></div>`;
+    const picker=document.getElementById("playlistCheckList");
+    if(picker) picker.innerHTML='<div class="text-sm text-rose-300 p-2">Could not load playlists.</div>';
     document.getElementById("mediaCount").textContent="Library unavailable";
   } finally { mediaLibraryLoading=false; }
 }
+
+function escapeMediaText(value){
+  return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+let mediaQueue=[];
+let queueSource=[];
+let queueIndex=-1;
+let queueHistory=[];
+let queueShuffle=true;
+let lastPlayedVideoId="";
+let ytPlayer=null;
+let ytApiReady=false;
+let pendingVideoId=null;
+function renderPlaylistCheckboxes(playlists){
+  const wrap=document.getElementById("playlistCheckList");if(!wrap)return;
+  wrap.replaceChildren();
+  const names=[...playlists].filter(Boolean).sort((a,b)=>a.localeCompare(b));
+  if(!names.length){wrap.innerHTML='<div class="text-sm text-slate-400 p-2">No playlists found in saved media.</div>';updatePlaylistSelectionStatus();return;}
+  names.forEach(name=>{
+    const label=document.createElement("label");label.className="playlist-check";
+    const input=document.createElement("input");input.type="checkbox";input.value=name;input.addEventListener("change",updatePlaylistSelectionStatus);
+    const span=document.createElement("span");span.textContent=name;label.append(input,span);wrap.append(label);
+  });
+  updatePlaylistSelectionStatus();
+}
+function updatePlaylistSelectionStatus(){
+  const selected=[...document.querySelectorAll("#playlistCheckList input:checked")].length;
+  const status=document.getElementById("playlistSelectionStatus");
+  if(status)status.textContent=`${selected} selected`;
+}
+function shuffleArray(items){
+  const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;
+}
+function playableItems(items){
+  const seen=new Set();return items.filter(item=>{const id=String(item.youtubeId||"").trim();if(!id||seen.has(id))return false;seen.add(id);return true;});
+}
+function startMediaQueue(items,label){
+  const clean=playableItems(items);
+  if(!clean.length){alert("No playable YouTube videos found in this selection.");return;}
+  queueSource=clean.slice();
+  mediaQueue=queueShuffle?shuffleArray(clean):clean.slice();
+  if(queueShuffle&&mediaQueue.length>1&&String(mediaQueue[0].youtubeId)===lastPlayedVideoId){
+    [mediaQueue[0],mediaQueue[1]]=[mediaQueue[1],mediaQueue[0]];
+  }
+  queueIndex=0;queueHistory=[];
+  const status=document.getElementById("queueStatus");
+  if(status)status.textContent=`${label}: ${clean.length} tracks`;
+  playQueueIndex();closeMediaModal();
+}
+function playSelectedPlaylists(){
+  const selected=[...document.querySelectorAll("#playlistCheckList input:checked")].map(x=>x.value);
+  if(!selected.length){alert("Please tick at least one playlist.");return;}
+  const selectedSet=new Set(selected.map(x=>String(x).trim()));
+  startMediaQueue(mediaLibraryCache.filter(x=>selectedSet.has(String(x.playlist||"").trim())),selected.length+" playlists");
+}
+function playAllSavedMedia(){startMediaQueue(mediaLibraryCache,"All saved media");}
+function playQueueIndex(){
+  if(queueIndex<0||queueIndex>=mediaQueue.length)return;
+  const item=mediaQueue[queueIndex],id=String(item.youtubeId||"").trim();if(!id)return;
+  pendingVideoId=id;lastPlayedVideoId=id;
+  if(ytApiReady&&ytPlayer)ytPlayer.loadVideoById(id);
+  else frame.src=`https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1&rel=0&enablejsapi=1`;
+  const url=new URL(location.href);url.searchParams.set("id",id);history.replaceState({},"",url);
+  const status=document.getElementById("queueStatus");if(status)status.textContent=`${queueIndex+1} / ${mediaQueue.length} • ${item.title||"Now playing"}`;
+}
+function playNext(){
+  if(!mediaQueue.length)return;
+  if(queueIndex<mediaQueue.length-1){
+    if(queueIndex>=0)queueHistory.push(queueIndex);
+    queueIndex++;playQueueIndex();return;
+  }
+  // Refill the shuffle bag only after every unique video in this cycle has played.
+  const previousId=lastPlayedVideoId;
+  mediaQueue=queueShuffle?shuffleArray(queueSource):queueSource.slice();
+  if(queueShuffle&&mediaQueue.length>1&&String(mediaQueue[0].youtubeId)===previousId){
+    const swapIndex=1+Math.floor(Math.random()*(mediaQueue.length-1));
+    [mediaQueue[0],mediaQueue[swapIndex]]=[mediaQueue[swapIndex],mediaQueue[0]];
+  }
+  queueIndex=0;queueHistory=[];playQueueIndex();
+}
+function playPrevious(){
+  if(!mediaQueue.length)return;
+  if(queueHistory.length)queueIndex=queueHistory.pop();
+  else if(queueIndex>0)queueIndex--;
+  playQueueIndex();
+}
+function toggleQueueShuffle(){
+  queueShuffle=!queueShuffle;
+  const btn=document.getElementById("queueShuffleToggle");
+  if(btn)btn.textContent=`SHUFFLE: ${queueShuffle?"ON":"OFF"}`;
+  // Keep the current song playing; reorder only the not-yet-played songs.
+  if(mediaQueue.length&&queueIndex>=0&&queueIndex<mediaQueue.length){
+    const played=mediaQueue.slice(0,queueIndex);
+    const current=mediaQueue[queueIndex];
+    const playedIds=new Set(played.map(x=>String(x.youtubeId||"")));
+    playedIds.add(String(current.youtubeId||""));
+    const upcoming=queueSource.filter(x=>!playedIds.has(String(x.youtubeId||"")));
+    const ordered=queueShuffle?shuffleArray(upcoming):upcoming;
+    mediaQueue=[...played,current,...ordered];
+    queueIndex=played.length;
+    const status=document.getElementById("queueStatus");
+    if(status)status.textContent=`${queueIndex+1} / ${mediaQueue.length} • Shuffle ${queueShuffle?"ON":"OFF"}`;
+  }
+}
+function onYouTubeIframeAPIReady(){
+  try{ytPlayer=new YT.Player("videoFrame",{events:{
+    onReady:()=>{ytApiReady=true;if(pendingVideoId)ytPlayer.loadVideoById(pendingVideoId);},
+    onStateChange:event=>{if(event.data===YT.PlayerState.ENDED)playNext();}
+  }});}catch(err){console.warn("YouTube player API initialization failed:",err);}
+}
+(function loadYouTubePlayerApi(){
+  if(document.querySelector('script[data-youtube-iframe-api]'))return;
+  const script=document.createElement("script");script.src="https://www.youtube.com/iframe_api";script.dataset.youtubeIframeApi="true";document.head.appendChild(script);
+})();
+
 function renderMediaList() {
   const list=document.getElementById("mediaList"); if(!list)return;
   const q=(document.getElementById("mediaSearch")?.value||"").trim().toLowerCase();
@@ -906,9 +1092,11 @@ function renderMediaList() {
     button.addEventListener("click",()=>{
       if(!item.youtubeId)return;
       const id=String(item.youtubeId).trim();
-      frame.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1&rel=0`;
-      const url=new URL(location.href);url.searchParams.set("id",id);history.replaceState({},"",url);
-      closeMediaModal();
+      const samePlaylist=item.playlist?mediaLibraryCache.filter(x=>String(x.playlist||"")===String(item.playlist)):mediaLibraryCache;
+      queueSource=playableItems(samePlaylist);
+      mediaQueue=queueShuffle?shuffleArray(queueSource):queueSource.slice();
+      queueIndex=mediaQueue.findIndex(x=>String(x.youtubeId).trim()===id);if(queueIndex<0){queueSource=[item];mediaQueue=[item];queueIndex=0;}
+      queueHistory=[];playQueueIndex();closeMediaModal();
     });
     frag.appendChild(button);
   });
@@ -924,9 +1112,8 @@ let miniSoundTimer=null;
 function startMiniSoundTimer(){if(miniSoundTimer)clearInterval(miniSoundTimer);miniSoundTimer=setInterval(()=>{if(!document.hidden && document.getElementById("videoMiniSound")?.classList.contains("open"))drawMiniSound();},180);}
 startMiniSoundTimer();
 function reloadVideo() {
-  const current = frame.src;
-  frame.src = "";
-  setTimeout(() => frame.src = current, 100);
+  if(ytApiReady&&ytPlayer){const id=ytPlayer.getVideoData?.().video_id||pendingVideoId;if(id)ytPlayer.loadVideoById(id);return;}
+  const current=frame.src;frame.src="";setTimeout(()=>frame.src=current,100);
 }
 function shareVideo() {
   if (navigator.clipboard) {
